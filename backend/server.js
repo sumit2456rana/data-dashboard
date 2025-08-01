@@ -13,12 +13,10 @@ app.use(express.json());
 
 app.use("/api/data", require('./routes/dataRoutes'));
 
-mongoose.connect(process.env.MONGO_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-})
-.then(() => {
+// ✅ Remove deprecated options from Mongoose
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => {
     console.log('MongoDB connected');
-    app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
-})
-.catch(err => console.log(err));
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  })
+  .catch(err => console.log('MongoDB connection error:', err));
